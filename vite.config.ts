@@ -10,22 +10,33 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Automatically rewrites root-relative "/src/assets/" paths in code & HTML
-      // so they include the GitHub Pages repo base path
+      // Rewrites root-relative "/images/...", "/assets/...", and "/src/assets/..."
+      // paths in code & HTML so they work inside the /Shingar-Jewellers-LLC/ subfolder
       {
         name: 'fix-github-pages-asset-paths',
         apply: 'build',
         transform(code: string, id: string) {
-          if (id.endsWith('.tsx') || id.endsWith('.ts') || id.endsWith('.jsx') || id.endsWith('.js')) {
-            return code.replace(/(['"`])\/src\/assets\//g, '$1/Shingar-Jewellers-LLC/src/assets/');
+          if (
+            id.endsWith('.tsx') ||
+            id.endsWith('.ts') ||
+            id.endsWith('.jsx') ||
+            id.endsWith('.js') ||
+            id.endsWith('.css')
+          ) {
+            return code.replace(
+              /(['"`(])\/(images|assets|src\/assets)\//g,
+              '$1/Shingar-Jewellers-LLC/$2/'
+            );
           }
         },
         transformIndexHtml(html: string) {
-          return html.replace(/(['"`])\/(src\/assets|images|assets)\//g, '$1/Shingar-Jewellers-LLC/$2/');
+          return html.replace(
+            /(['"`])\/(images|assets|src\/assets)\//g,
+            '$1/Shingar-Jewellers-LLC/$2/'
+          );
         },
       },
-      // Copies src/assets into dist/ so root-relative URLs still resolve
-      // in production builds.
+      // Copies src/assets into dist/ if present
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
