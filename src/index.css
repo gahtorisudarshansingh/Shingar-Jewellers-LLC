@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+:root {
+  --black: #0E0C0B;
+  --charcoal: #1A1614;
+  --maroon: #3D0E1B;
+  --maroon-deep: #240710;
+  --gold: #C9A24B;
+  --gold-light: #EAD9B0;
+  --champagne: #E9DCC3;
+  --ivory: #FBF5E8;
+  --emerald: #0F3D2E;
+  --ruby: #8E1B3A;
+  --ink: #2A1A17;
+  --ink-muted: #5C4740;
+  --whatsapp: #25D366;
+  --whatsapp-btn: #157A3D;
+  --whatsapp-btn-hover: #116431;
+}
+
+@theme {
+  --color-obsidian: var(--black);
+  --color-charcoal: var(--charcoal);
+  --color-maroon: var(--maroon);
+  --color-maroon-deep: var(--maroon-deep);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-champagne: var(--champagne);
+  --color-ivory: var(--ivory);
+  --color-emerald-velvet: var(--emerald);
+  --color-ruby: var(--ruby);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-btn: var(--whatsapp-btn);
+  --color-whatsapp-btn-hover: var(--whatsapp-btn-hover);
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --font-arabic: "Amiri", "Cormorant Garamond", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--ivory);
+  color: var(--ink);
+  overflow-x: clip;
+  line-height: 1.6;
+}
+
+/* Arabic RTL font switch */
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .font-serif {
+  font-family: var(--font-arabic);
+}
+
+/* Accessible gold focus ring */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Gold linear gradient accents (#B98A2E -> #E6C877 -> #B98A2E) */
+.gold-foil-bg {
+  background-image: linear-gradient(110deg, #B98A2E 0%, #E6C877 50%, #B98A2E 100%);
+}
+
+.gold-foil-text {
+  background-image: linear-gradient(110deg, #C79B3B 0%, #F0D995 50%, #C79B3B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-hairline {
+  background-image: linear-gradient(90deg, transparent 0%, #B98A2E 20%, #E6C877 50%, #B98A2E 80%, transparent 100%);
+}
+
+.gold-border-gradient {
+  position: relative;
+}
+
+.gold-border-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(125deg, #B98A2E 0%, #E6C877 50%, #B98A2E 100%);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Gold Rate card shimmer sweeping across card edge every 6s */
+@keyframes goldEdgeShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.55;
+  }
+  28% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.gold-shimmer-sweep {
+  animation: goldEdgeShimmer 6s cubic-bezier(0.25, 0.7, 0.25, 1) infinite;
+}
+
+/* Floating WhatsApp button subtle pulsing ring every 4s */
+@keyframes whatsappRingPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  38% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.whatsapp-pulse-ring {
+  animation: whatsappRingPulse 4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+}
+
+/* Skip to content link */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  inset-inline-start: 16px;
+  z-index: 100;
+  background: var(--black);
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+  padding: 12px 20px;
+  font-weight: 500;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .gold-shimmer-sweep,
+  .whatsapp-pulse-ring {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+}

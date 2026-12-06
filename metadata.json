@@ -1,0 +1,6 @@
+{
+  "name": "Shingar Jewellers",
+  "description": "Shingar Jewellers in Hor Al Anz, Deira, Dubai: bridal sets, gold bangles, jhumkas, rings, chains and 24K gold coins. Opposite Abu Hail Metro. Ask today's gold rate on WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
