@@ -10,9 +10,22 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies src/assets into dist/ so root-relative URLs like
-      // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // Automatically rewrites root-relative "/src/assets/" paths in code & HTML
+      // so they include the GitHub Pages repo base path
+      {
+        name: 'fix-github-pages-asset-paths',
+        apply: 'build',
+        transform(code: string, id: string) {
+          if (id.endsWith('.tsx') || id.endsWith('.ts') || id.endsWith('.jsx') || id.endsWith('.js')) {
+            return code.replace(/(['"`])\/src\/assets\//g, '$1/Shingar-Jewellers-LLC/src/assets/');
+          }
+        },
+        transformIndexHtml(html: string) {
+          return html.replace(/(['"`])\/(src\/assets|images|assets)\//g, '$1/Shingar-Jewellers-LLC/$2/');
+        },
+      },
+      // Copies src/assets into dist/ so root-relative URLs still resolve
+      // in production builds.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -39,10 +52,7 @@ export default defineConfig(() => {
       include: ['react', 'react-dom', 'react-dom/client', 'motion/react'],
     },
     server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
   };
